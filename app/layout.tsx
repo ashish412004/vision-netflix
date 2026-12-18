@@ -4,10 +4,10 @@ import "./globals.css"
 
 export const metadata: Metadata = {
   title: {
-    default: "Vision Flix Netflix",
-    template: "%s | Vision Flix Netflix",
+    default: "VisionFlix",
+    template: "%s | VisionFlix",
   },
-  description: "Device support and subscriber administration for Vision Flix Netflix.",
+  description: "Device support and subscriber administration for VisionFlix.",
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

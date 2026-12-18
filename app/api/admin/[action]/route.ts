@@ -34,10 +34,17 @@ function writeError(error: { code: string } | null) {
 
 export async function GET(request: NextRequest, context: Context) {
   const { action } = await context.params;
-  if (action !== "data") return fail("Not found.", 404);
+  if (action !== "data" && action !== "activity") return fail("Not found.", 404);
   if (!hasSession(request)) return fail("Sign in to continue.", 401);
   try {
     const db = database();
+    if (action === "activity") {
+      const { data, error } = await db.from("vision_activity").select("id,occurred_at,entity,action")
+        .order("occurred_at", { ascending: false }).order("id", { ascending: false }).limit(100);
+      if (error) return fail("Activity is unavailable. Apply supabase/setup.sql to enable it.", 503);
+      return reply({ ok: true, activity: data });
+    }
+
     const settings = await db.from(settingsTable).select("company_name,support_email").eq("id", 1).single();
     if (settings.error) return fail("Database unavailable. Check the Supabase setup.", 503);
 

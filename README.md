@@ -1,11 +1,11 @@
-# Vision Flix Netflix
+# VisionFlix
 
-A Next.js device support portal with links to Netflix's official household and TV sign-in guides. The password-protected admin console manages subscriber records and the public support email.
+A Next.js support portal with a direct link to VisionFlix WhatsApp support. The password-protected admin console manages subscriber records, activity, and the public support email.
 
 ## Set up Supabase
 
 1. Create a project in the [Supabase Dashboard](https://supabase.com/dashboard). Keep the Data API enabled for the `public` schema.
-2. Open **SQL Editor**, create a query, and run the contents of [supabase/setup.sql](supabase/setup.sql). The script initializes subscriber and settings tables with row-level security and grants access to the backend service role.
+2. Open **SQL Editor**, create a query, and run the contents of [supabase/setup.sql](supabase/setup.sql). The script initializes subscriber and settings tables with row-level security and grants access to the backend service role. If you already ran the setup, run the updated script again to add the activity log and keep existing subscriber records.
 3. Copy the project URL from **Connect**. From **Project Settings → API Keys**, copy a server-side secret key beginning with `sb_secret_`. An older project can use its legacy `service_role` key instead. [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys)
 
 ## Run locally

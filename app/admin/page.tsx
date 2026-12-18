@@ -19,7 +19,17 @@ interface AdminData {
   settings: { companyName: string; supportEmail?: string }
 }
 
+interface Activity {
+  id: string
+  occurred_at: string
+  entity: "subscriber" | "settings"
+  action: "insert" | "update" | "delete"
+}
+
+const activityLabels = { insert: "Added", update: "Updated", delete: "Deleted" }
+
 interface ApiResponse {
+  activity?: Activity[]
   ok: boolean
   message?: string
   data?: AdminData
@@ -65,7 +75,8 @@ export default function AdminPage() {
   const [busy, setBusy] = useState(false)
   const [search, setSearch] = useState("")
   const [editor, setEditor] = useState<Subscriber | "new" | null>(null)
-  const [tab, setTab] = useState<"subscribers" | "settings">("subscribers")
+  const [tab, setTab] = useState<"subscribers" | "settings" | "activity">("subscribers")
+  const [activity, setActivity] = useState<Activity[] | null>(null)
   const [deleteTarget, setDeleteTarget] = useState<Subscriber | null>(null)
 
   async function refresh(signal?: AbortSignal) {
@@ -110,6 +121,20 @@ export default function AdminPage() {
     } finally {
       setBusy(false)
     }
+  }
+
+  function openActivity() {
+    setTab("activity")
+    setActivity(null)
+    void perform(async () => {
+      const { response, result } = await request("activity")
+      if (response.status === 401) {
+        await refresh()
+        return
+      }
+      if (!response.ok || !result.activity) throw new Error(result.message || "Could not load activity.")
+      setActivity(result.activity)
+    })
   }
 
   function signIn(event: FormEvent<HTMLFormElement>) {
@@ -231,7 +256,7 @@ export default function AdminPage() {
         <nav aria-label="Admin navigation" className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-5 sm:px-8">
           <Link href="/" className="vision-brand">
             <span className="vision-mark" aria-hidden="true"><Play size={15} fill="currentColor" /></span>
-            {data?.settings.companyName || "Vision Flix Netflix"}
+            {data?.settings.companyName || "VisionFlix"}
           </Link>
           {session === "signed-in" && (
             <button type="button" className="vision-button vision-button-secondary" disabled={busy} onClick={signOut}>
@@ -270,6 +295,7 @@ export default function AdminPage() {
           <h1 className="text-4xl font-semibold tracking-tight text-white">Admin console</h1>
           <div className="mt-6 flex gap-2">
             <button type="button" className="vision-button vision-button-secondary" aria-pressed={tab === "subscribers"} onClick={() => setTab("subscribers")}>Subscribers</button>
+            <button type="button" className="vision-button vision-button-secondary" aria-pressed={tab === "activity"} disabled={busy} onClick={openActivity}>Activity log</button>
             <button type="button" className="vision-button vision-button-secondary" aria-pressed={tab === "settings"} onClick={() => setTab("settings")}>Settings</button>
           </div>
 
@@ -409,6 +435,26 @@ export default function AdminPage() {
                 {importFeedback && notice && <p role="status" className="mt-3 text-sm text-emerald-300">{notice}</p>}
               </details>
             </>
+          )}
+
+          {data && tab === "activity" && (
+            <section className="vision-panel mt-6 rounded-xl p-5" aria-labelledby="activity">
+              <h2 id="activity" className="text-lg font-semibold text-white">Activity log</h2>
+              {activity && activity.length > 0 ? (
+                <ul className="mt-3 divide-y divide-line">
+                  {activity.map((entry) => (
+                    <li key={entry.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
+                      <span className="text-white">{activityLabels[entry.action]} {entry.entity}</span>
+                      <time className="text-soft" dateTime={entry.occurred_at}>{new Date(entry.occurred_at).toLocaleString()}</time>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 text-sm text-soft" role="status">
+                  {busy ? "Loading activity…" : activity ? "No activity yet." : "Activity could not be loaded."}
+                </p>
+              )}
+            </section>
           )}
 
           {data && tab === "settings" && (
