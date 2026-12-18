@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, CircleHelp, House, Mail, Play, Tv } from "lucide-react"
+import { ArrowRight, ArrowUpRight, CircleHelp, House, Mail, MessageCircle, Play, Tv } from "lucide-react"
 import { getPublicSupportEmail } from "@/lib/vision-data"
 
 export const dynamic = "force-dynamic"
@@ -65,6 +65,9 @@ export default async function Home() {
         <div className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-3 px-5 py-5 sm:px-8">
           <a href="https://help.netflix.com/" className="inline-flex items-center gap-2 text-sm text-soft transition-colors hover:text-white">
             <CircleHelp size={17} aria-hidden="true" /> Netflix Help Center
+          </a>
+          <a href="https://wa.me/919783652131" className="inline-flex items-center gap-2 text-sm text-soft transition-colors hover:text-white">
+            <MessageCircle size={17} aria-hidden="true" /> WhatsApp Vision Flix support
           </a>
           {supportEmail && (
             <a href={`mailto:${supportAddress}`} className="inline-flex items-center gap-2 text-sm text-soft transition-colors hover:text-white">
