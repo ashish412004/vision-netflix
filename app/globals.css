@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+:root { --color-lilac: #c4b5fd; }
+
+@layer base {
+  body {
+    @apply bg-night text-foreground;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--color-lilac);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .vision-shell {
+    background: radial-gradient(ellipse 60rem 32rem at 75% 0%, #30244b 0%, transparent 75%), var(--color-night);
+  }
+
+  .vision-brand {
+    @apply inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white sm:text-base;
+  }
+
+  .vision-mark {
+    @apply inline-grid size-8 shrink-0 place-items-center rounded-lg bg-lilac/15 text-lilac;
+  }
+
+  .vision-panel {
+    @apply border border-line bg-panel/90;
+  }
+
+  .vision-button {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-55;
+  }
+
+  .vision-button-primary {
+    @apply bg-lilac text-ink enabled:hover:bg-violet-200;
+  }
+
+  .vision-button-secondary {
+    @apply border border-line bg-night/35 text-white hover:bg-white/10;
+  }
+
+  .vision-button-secondary[aria-pressed="true"] {
+    @apply border-lilac/60 bg-lilac/15 text-lilac;
+  }
+
+  .vision-field {
+    @apply grid gap-1.5 text-sm font-medium text-soft;
+  }
+
+  .vision-input {
+    @apply min-h-11 w-full rounded-lg border border-line bg-night px-3 py-2 text-base text-white placeholder:text-soft/70 sm:text-sm;
+  }
+
+  .vision-input[type="checkbox"] {
+    @apply size-4 min-h-0 w-4 accent-lilac;
+  }
+}
