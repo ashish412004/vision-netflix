@@ -16,7 +16,7 @@ const topics = [
     message: "Hi VisionFlix, I need help signing in on my TV.",
   },
   {
-    title: "Household update",
+    title: "Household steps",
     icon: House,
     heading: "Update your household",
     steps: [

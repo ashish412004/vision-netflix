@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, Mail, Play } from "lucide-react"
+import { ArrowRight, ExternalLink, Mail, Play } from "lucide-react"
 import { getPublicSupportEmail } from "@/lib/vision-data"
 import { DeviceSupport } from "./device-support"
 
@@ -28,6 +28,12 @@ export default async function Home() {
       <main className="mx-auto w-full max-w-6xl flex-1 px-5 pb-16 pt-12 sm:px-8 sm:pt-20">
         <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-6xl">Device support</h1>
         <p className="mb-9 mt-4 text-lg text-soft">Get help signing in to Netflix on your TV or updating your household.</p>
+        <div className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <a href="https://help.netflix.com/en/node/128339" className="vision-button vision-button-primary">
+            Update Household <ExternalLink size={16} aria-hidden="true" />
+          </a>
+          <p className="text-sm text-soft">Opens Netflix’s instructions. Start and confirm the update with Netflix.</p>
+        </div>
         <DeviceSupport />
       </main>
 
