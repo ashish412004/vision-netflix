@@ -1,6 +1,7 @@
 import Link from "next/link"
-import { ArrowRight, Mail, MessageCircle, Play, Tv } from "lucide-react"
+import { ArrowRight, Mail, Play } from "lucide-react"
 import { getPublicSupportEmail } from "@/lib/vision-data"
+import { DeviceSupport } from "./device-support"
 
 export const dynamic = "force-dynamic"
 
@@ -24,27 +25,10 @@ export default async function Home() {
         </nav>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-5 pb-20 pt-16 sm:px-8 sm:pt-24">
-        <div className="grid items-start gap-10 lg:grid-cols-[1fr_360px]">
-          <section>
-            <h1 className="text-5xl font-semibold tracking-tight text-white sm:text-7xl">VisionFlix support</h1>
-            <p className="mt-5 max-w-lg text-lg leading-7 text-soft">
-              Get help with your subscription, TV setup, or a household message on your screen.
-            </p>
-            <a href={supportWhatsApp} className="vision-button vision-button-primary mt-8">
-              <MessageCircle size={18} aria-hidden="true" /> Contact us on WhatsApp
-            </a>
-            <p className="mt-3 text-sm text-soft">+91 97836 52131</p>
-          </section>
-
-          <section className="vision-panel rounded-2xl p-6">
-            <span className="vision-mark size-11" aria-hidden="true"><Tv size={21} /></span>
-            <h2 className="mt-5 text-xl font-semibold text-white">Need help on your TV?</h2>
-            <p className="mt-2 text-sm leading-6 text-soft">
-              Send us the message you see on your screen and tell us which device you use. Keep passwords and verification codes private.
-            </p>
-          </section>
-        </div>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-5 pb-16 pt-12 sm:px-8 sm:pt-20">
+        <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-6xl">Device support</h1>
+        <p className="mb-9 mt-4 text-lg text-soft">Get help signing in to Netflix on your TV or updating your household.</p>
+        <DeviceSupport />
       </main>
 
       {supportEmail && (
